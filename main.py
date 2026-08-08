@@ -113,6 +113,45 @@ def show_list(prompt_list):
     print(f"\n총 {len(prompt_list)}개의 프롬프트")
 
 
+def input_required(prompt_text):
+    while True:
+        value = input(prompt_text).strip()
+        if value:
+            return value
+        print("입력값이 비어있습니다. 다시 입력해주세요.")
+
+
+def choose_category():
+    print("\n카테고리 선택:")
+    for i, category in enumerate(CATEGORIES, start=1):
+        print(f"{i}) {category}")
+    choice = input("선택 (직접 입력도 가능): ").strip()
+
+    if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+        return CATEGORIES[int(choice) - 1]
+    if choice:
+        return choice
+    return choose_category()
+
+
+def add_prompt(prompt_list):
+    print("\n=== 프롬프트 추가 ===")
+    title = input_required("제목: ")
+    content = input_required("내용: ")
+    category = choose_category()
+
+    prompt_list.append(
+        {
+            "title": title,
+            "content": content,
+            "category": category,
+            "favorite": False,
+            "view_count": 0,
+        }
+    )
+    print("\n프롬프트가 추가되었습니다!")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -120,9 +159,11 @@ def main():
         if choice == "0":
             print("프로그램을 종료합니다.")
             break
+        elif choice == "1":
+            add_prompt(prompts)
         elif choice == "2":
             show_list(prompts)
-        elif choice in ("1", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"):
+        elif choice in ("3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"):
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
