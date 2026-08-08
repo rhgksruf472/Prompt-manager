@@ -1,6 +1,11 @@
 """나만의 프롬프트 관리 프로그램"""
 
+import json
+import os
+
 CATEGORIES = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화", "기타"]
+JSON_FILE = "prompts_data.json"
+EXPORT_DIR = "exports"
 
 # 이전 미션(mission-01, mission-02)에서 실제로 작성한 프롬프트를 기본 데이터로 등록
 prompts = [
@@ -256,6 +261,23 @@ def show_favorites(prompt_list):
     print(f"\n총 {len(favorites)}개의 즐겨찾기")
 
 
+def save_to_json(prompt_list):
+    with open(JSON_FILE, "w", encoding="utf-8") as f:
+        json.dump(prompt_list, f, ensure_ascii=False, indent=2)
+    print(f"\n'{JSON_FILE}' 파일로 저장되었습니다.")
+
+
+def load_from_json():
+    if not os.path.exists(JSON_FILE):
+        print(f"\n'{JSON_FILE}' 파일이 없습니다. 먼저 저장을 진행해주세요.")
+        return None
+
+    with open(JSON_FILE, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+    print(f"\n'{JSON_FILE}' 파일에서 {len(loaded)}개의 프롬프트를 불러왔습니다.")
+    return loaded
+
+
 def main():
     while True:
         choice = show_menu()
@@ -277,7 +299,13 @@ def main():
             toggle_favorite(prompts)
         elif choice == "7":
             show_favorites(prompts)
-        elif choice in ("8", "9", "10", "11", "12", "13"):
+        elif choice == "11":
+            save_to_json(prompts)
+        elif choice == "12":
+            loaded = load_from_json()
+            if loaded is not None:
+                prompts[:] = loaded
+        elif choice in ("8", "9", "10", "13"):
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
