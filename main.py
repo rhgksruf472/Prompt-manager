@@ -303,6 +303,44 @@ def export_markdown_by_category(prompt_list):
     print(f"\n'{EXPORT_DIR}/' 폴더에 {len(exported_files)}개의 카테고리별 Markdown 파일을 내보냈습니다.")
 
 
+def edit_prompt(prompt_list):
+    print("\n=== 프롬프트 수정 ===")
+    number_text = input("수정할 프롬프트 번호 입력: ").strip()
+    p = get_prompt_by_number(prompt_list, number_text)
+
+    if p is None:
+        print("잘못된 번호입니다.")
+        return
+
+    print("변경하지 않으려면 그냥 Enter를 누르세요.")
+    new_title = input(f"제목 [{p['title']}]: ").strip()
+    new_content = input(f"내용 [{p['content'][:20]}...]: ").strip()
+
+    if new_title:
+        p["title"] = new_title
+    if new_content:
+        p["content"] = new_content
+
+    print("\n프롬프트가 수정되었습니다!")
+
+
+def delete_prompt(prompt_list):
+    print("\n=== 프롬프트 삭제 ===")
+    number_text = input("삭제할 프롬프트 번호 입력: ").strip()
+    p = get_prompt_by_number(prompt_list, number_text)
+
+    if p is None:
+        print("잘못된 번호입니다.")
+        return
+
+    confirm = input(f"'{p['title']}' 프롬프트를 삭제할까요? (y/n): ").strip().lower()
+    if confirm == "y":
+        prompt_list.remove(p)
+        print("\n프롬프트가 삭제되었습니다.")
+    else:
+        print("\n삭제를 취소했습니다.")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -324,6 +362,10 @@ def main():
             toggle_favorite(prompts)
         elif choice == "7":
             show_favorites(prompts)
+        elif choice == "8":
+            edit_prompt(prompts)
+        elif choice == "9":
+            delete_prompt(prompts)
         elif choice == "11":
             save_to_json(prompts)
         elif choice == "12":
@@ -332,7 +374,7 @@ def main():
                 prompts[:] = loaded
         elif choice == "13":
             export_markdown_by_category(prompts)
-        elif choice in ("8", "9", "10"):
+        elif choice == "10":
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
