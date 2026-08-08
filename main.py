@@ -177,6 +177,26 @@ def show_by_category(prompt_list):
     print(f"\n총 {len(matched)}개의 프롬프트")
 
 
+def search_prompt(prompt_list):
+    print("\n=== 프롬프트 검색 ===")
+    keyword = input("검색어: ").strip()
+    matched = [
+        p for p in prompt_list
+        if keyword.lower() in p["title"].lower() or keyword.lower() in p["content"].lower()
+    ]
+
+    print("\n검색 결과:")
+    if not matched:
+        print("검색 결과가 없습니다.")
+        return
+
+    for i, p in enumerate(matched, start=1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star}")
+
+    print(f"\n{len(matched)}개의 프롬프트를 찾았습니다.")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -190,7 +210,9 @@ def main():
             show_list(prompts)
         elif choice == "3":
             show_by_category(prompts)
-        elif choice in ("4", "5", "6", "7", "8", "9", "10", "11", "12", "13"):
+        elif choice == "4":
+            search_prompt(prompts)
+        elif choice in ("5", "6", "7", "8", "9", "10", "11", "12", "13"):
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
