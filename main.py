@@ -220,11 +220,14 @@ def show_detail(prompt_list):
         print("잘못된 번호입니다.")
         return
 
+    p["view_count"] += 1
+
     star = "⭐" if p["favorite"] else "(없음)"
     print("─" * 30)
     print(f"제목: {p['title']}")
     print(f"카테고리: {p['category']}")
     print(f"즐겨찾기: {star}")
+    print(f"조회수: {p['view_count']}")
     print("─" * 30)
     print("내용:")
     print(p["content"])
@@ -341,6 +344,18 @@ def delete_prompt(prompt_list):
         print("\n삭제를 취소했습니다.")
 
 
+def show_top_viewed(prompt_list, top_n=5):
+    print("\n=== 조회수 Top 목록 ===")
+    if not prompt_list:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    ranked = sorted(prompt_list, key=lambda p: p["view_count"], reverse=True)[:top_n]
+    for i, p in enumerate(ranked, start=1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star} - 조회수 {p['view_count']}")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -366,6 +381,8 @@ def main():
             edit_prompt(prompts)
         elif choice == "9":
             delete_prompt(prompts)
+        elif choice == "10":
+            show_top_viewed(prompts)
         elif choice == "11":
             save_to_json(prompts)
         elif choice == "12":
@@ -374,8 +391,6 @@ def main():
                 prompts[:] = loaded
         elif choice == "13":
             export_markdown_by_category(prompts)
-        elif choice == "10":
-            print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
 
