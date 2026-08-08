@@ -100,6 +100,19 @@ def show_menu():
     return input("선택: ").strip()
 
 
+def show_list(prompt_list):
+    print("\n=== 프롬프트 목록 ===")
+    if not prompt_list:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    for i, p in enumerate(prompt_list, start=1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star}")
+
+    print(f"\n총 {len(prompt_list)}개의 프롬프트")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -107,7 +120,9 @@ def main():
         if choice == "0":
             print("프로그램을 종료합니다.")
             break
-        elif choice in ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"):
+        elif choice == "2":
+            show_list(prompts)
+        elif choice in ("1", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"):
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
