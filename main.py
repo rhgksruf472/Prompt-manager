@@ -278,6 +278,31 @@ def load_from_json():
     return loaded
 
 
+def export_markdown_by_category(prompt_list):
+    os.makedirs(EXPORT_DIR, exist_ok=True)
+    exported_files = []
+
+    for category in CATEGORIES:
+        matched = [p for p in prompt_list if p["category"] == category]
+        if not matched:
+            continue
+
+        file_path = os.path.join(EXPORT_DIR, f"{category}.md")
+        with open(file_path, "w", encoding="utf-8") as f:
+            f.write(f"# {category}\n\n")
+            for p in matched:
+                star = " ⭐" if p["favorite"] else ""
+                f.write(f"## {p['title']}{star}\n\n")
+                f.write(f"{p['content']}\n\n")
+        exported_files.append(file_path)
+
+    if not exported_files:
+        print("\n내보낼 프롬프트가 없습니다.")
+        return
+
+    print(f"\n'{EXPORT_DIR}/' 폴더에 {len(exported_files)}개의 카테고리별 Markdown 파일을 내보냈습니다.")
+
+
 def main():
     while True:
         choice = show_menu()
@@ -305,7 +330,9 @@ def main():
             loaded = load_from_json()
             if loaded is not None:
                 prompts[:] = loaded
-        elif choice in ("8", "9", "10", "13"):
+        elif choice == "13":
+            export_markdown_by_category(prompts)
+        elif choice in ("8", "9", "10"):
             print("아직 구현되지 않은 기능입니다.")
         else:
             print("잘못된 입력입니다. 메뉴에 있는 번호를 입력해주세요.")
